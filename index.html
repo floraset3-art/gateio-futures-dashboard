@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Smart Money Opportunity Hunter (v5.0 5-Layer Engine + SQZMOM_LB)</title>
+<title>Smart Money Opportunity Hunter (v5.1 5-Layer Engine + SQZMOM_LB)</title>
 <style>
 :root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#263a55;--txt:#e8f0fb;--muted:#91a4bd;--green:#26d69a;--red:#ff667a;--yellow:#f4c66a;--blue:#6bb8ff}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#07101d,#0c1728 55%,#091322);color:var(--txt);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
@@ -24,7 +24,7 @@ label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}select,b
 </style>
 </head>
 <body><div class="wrap">
-<header class="top"><div class="brand"><h1>SMART MONEY OPPORTUNITY HUNTER v5.0</h1><p>Gate.io USDT Perpetual · Dual Scan (Long &amp; Hindari/Bearish) · 4H / 1D / 1W · + SQZMOM_LB</p></div><span class="tag">MANUAL SCAN · AUTO-SAVE LOCAL</span></header>
+<header class="top"><div class="brand"><h1>SMART MONEY OPPORTUNITY HUNTER v5.1</h1><p>Gate.io USDT Perpetual · Dual Scan (Long &amp; Hindari/Bearish) · 4H / 1D / 1W · + SQZMOM_LB</p></div><span class="tag">MANUAL SCAN · AUTO-SAVE LOCAL</span></header>
 <section class="controls">
 <div><label>Volume Min 24J (Pra-Scan)</label><select id="minVol">
 <option value="0">Semua Volume (1000+ kontrak)</option>
@@ -36,7 +36,7 @@ label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}select,b
 <option value="10000000">≥ $10 Juta (top likuid)</option>
 </select></div>
 <div><label>Jumlah candle analisis (warm-up EMA200)</label><select id="bars"><option value="400">400 candle (cepat)</option><option value="500">500 candle (standar)</option><option value="600" selected>600 candle (rekomendasi EMA200)</option><option value="800">800 candle (warm-up panjang)</option></select></div>
-<div><label>Filter skor (4H)</label><select id="minscore"><option value="0">Semua skor</option><option value="50">Skor ≥ 50</option><option value="65" selected>Skor ≥ 65</option><option value="75">Skor ≥ 75</option><option value="85">Skor ≥ 85</option></select></div>
+<div><label>Filter skor (4H)</label><select id="minscore"><option value="0">Semua skor</option><option value="45" selected>Skor ≥ 45 (rekomendasi)</option><option value="50">Skor ≥ 50</option><option value="65">Skor ≥ 65</option><option value="75">Skor ≥ 75</option><option value="85">Skor ≥ 85</option></select></div>
 <button class="primary" id="scanBtn" onclick="startScan()">▶ SCAN SEKARANG</button>
 <button onclick="exportCSV()">EXPORT CSV</button>
 <button onclick="clearSaved()">HAPUS CACHE</button>
@@ -111,7 +111,7 @@ label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}select,b
 
 <script>
 const API='https://api.gateio.ws/api/v4';
-const STORAGE_KEY='smoh_v5_0_last_scan';
+const STORAGE_KEY='smoh_v5_1_last_scan';
 let rows=[],activeFilter='ALL',activeMode='LONG',busy=false,allContracts=[],errors=[],adaptiveDelay=120;
 const $=id=>document.getElementById(id);
 const num=x=>{const n=Number(x);return Number.isFinite(n)?n:0};
@@ -227,11 +227,11 @@ function analyze(c){
  const n=c.length-1,cl=c.map(x=>x.c),vol=c.map(x=>x.v),qv=c.map(x=>x.q);
  const e9=ema(cl,9),e20=ema(cl,20),e50=ema(cl,50),e100=ema(cl,100),e200=ema(cl,200);
  const p=pivots(c),last=c[n],prev=c[n-1];
- const ph=p.hi.filter(x=>x.i<n-4).slice(-2),pl=p.lo.filter(x=>x.i<n-4).slice(-2);
+ const ph=p.hi.filter(x=>x.i<=n-3).slice(-2),pl=p.lo.filter(x=>x.i<=n-3).slice(-2);
  const lastHigh=ph.at(-1)?.p||highest(c.map(x=>x.h),Math.max(0,n-30),n),prevHigh=ph.at(-2)?.p||0;
  const lastLow=pl.at(-1)?.p||lowest(c.map(x=>x.l),Math.max(0,n-30),n),prevLow=pl.at(-2)?.p||0;
  // State machine swing HH/HL/LH/LL berdasarkan urutan waktu pivot terkonfirmasi
- const allPivots=[...p.hi.filter(x=>x.i<n-4).map(x=>({i:x.i,p:x.p,type:'H'})),...p.lo.filter(x=>x.i<n-4).map(x=>({i:x.i,p:x.p,type:'L'}))].sort((a,b)=>a.i-b.i);
+ const allPivots=[...p.hi.filter(x=>x.i<=n-3).map(x=>({i:x.i,p:x.p,type:'H'})),...p.lo.filter(x=>x.i<=n-3).map(x=>({i:x.i,p:x.p,type:'L'}))].sort((a,b)=>a.i-b.i);
  let lastPivH=null,lastPivL=null,structState='NEUTRAL',swingTags=[];
  for(const pv of allPivots){
   if(pv.type==='H'){
@@ -249,12 +249,11 @@ function analyze(c){
   }
  }
  const recentTags=swingTags.slice(-4).map(x=>x.tag);
- const bullTags=recentTags.filter(t=>t==='HH'||t==='HL').length;
- const bearTags=recentTags.filter(t=>t==='LH'||t==='LL').length;
- if(recentTags.length>=2){
-  if(bullTags>bearTags)structState='BULL';
-  else if(bearTags>bullTags)structState='BEAR';
- }
+ const lastH=swingTags.filter(x=>x.tag==='HH'||x.tag==='LH').at(-1)?.tag||null;
+ const lastL=swingTags.filter(x=>x.tag==='HL'||x.tag==='LL').at(-1)?.tag||null;
+ if(lastH==='HH'&&lastL==='HL')structState='BULL';
+ else if(lastH==='LH'&&lastL==='LL')structState='BEAR';
+ else structState='NEUTRAL';
  const hasSwing=ph.length>=2&&pl.length>=2;
  const priorBearish=hasSwing&&(structState==='BEAR'||(lastHigh<prevHigh&&lastLow<prevLow));
  const priorBullish=hasSwing&&(structState==='BULL'||(lastHigh>prevHigh&&lastLow>prevLow));
@@ -282,9 +281,9 @@ function analyze(c){
  const hhll=ph.length>=2&&pl.length>=2&&ph.at(-1).p>ph.at(-2).p&&pl.at(-1).p>pl.at(-2).p;
  const higherLows=pl.length>=2&&lastLow>prevLow;
  // Poin D: Deteksi penyerapan jual (absorption) — 5 kriteria
- const win12=c.slice(Math.max(0,n-12),n+1);
- const winPrev6=c.slice(Math.max(0,n-12),Math.max(0,n-6));
- const winLast6=c.slice(Math.max(0,n-6),n+1);
+ const win12=c.slice(Math.max(0,n-11),n+1);
+ const winPrev6=c.slice(Math.max(0,n-11),Math.max(0,n-5));
+ const winLast6=c.slice(Math.max(0,n-5),n+1);
  const bullVolCount=win12.filter(x=>x.c>=x.o).reduce((s,x)=>s+x.v,0);
  const bearVolCount=win12.filter(x=>x.c<x.o).reduce((s,x)=>s+x.v,0);
  const sellVolPrev=winPrev6.filter(x=>x.c<x.o).reduce((s,x)=>s+x.v,0);
@@ -292,8 +291,8 @@ function analyze(c){
  const priceHold=c[n].c>=baseLow*1.01&&winLast6.filter(x=>x.c<x.o).every(x=>x.c>=baseLow*0.99);
  const sellPressureEasing=sellVolPrev>0?sellVolLast<sellVolPrev*0.9:sellVolLast===0;
  const rvolOnUp=last.c>last.o&&rvol>=1.15;
- const rangePrev=(highest(c.map(x=>x.h),Math.max(0,n-24),Math.max(0,n-12))-lowest(c.map(x=>x.l),Math.max(0,n-24),Math.max(0,n-12)))/Math.max(1e-12,last.c);
- const rangeLast=(highest(c.map(x=>x.h),Math.max(0,n-12),n+1)-lowest(c.map(x=>x.l),Math.max(0,n-12),n+1))/Math.max(1e-12,last.c);
+ const rangePrev=(highest(c.map(x=>x.h),Math.max(0,n-23),Math.max(0,n-11))-lowest(c.map(x=>x.l),Math.max(0,n-23),Math.max(0,n-11)))/Math.max(1e-12,last.c);
+ const rangeLast=(highest(c.map(x=>x.h),Math.max(0,n-11),n+1)-lowest(c.map(x=>x.l),Math.max(0,n-11),n+1))/Math.max(1e-12,last.c);
  const rangeTightening=rangePrev>0?rangeLast<rangePrev*0.92:false;
  const absCriteria=[priceHold,sellPressureEasing,higherLows,rvolOnUp,rangeTightening].filter(Boolean).length;
  const accumVolChar=(absCriteria>=3)||(bullVolCount>bearVolCount*1.2&&higherLows&&priceHold);
@@ -346,15 +345,19 @@ function analyze(c){
  addB(hasEma200&&e50[n]<e200[n],8,'Death cross (EMA 50 < 200)');
 
  // Layer 5 — Risk Engine (Overextension, Resistance, Volume exhaustion, Bearish divergence, Breakdown)
- const bearDiv=(last.c>prev.c||last.c>=lastHigh*0.97)&&sqz.val>0&&sqz.val<sqz.prevVal;
+ // Bearish divergence berbasis dua pivot high terakhir (bukan hanya 1 candle)
+ const sqzAtPrevHigh=ph.length>=2?sqzmom(c.slice(0,ph[0].i+1)).val:0;
+ const sqzAtLastHigh=ph.length>=2?sqzmom(c.slice(0,ph[1].i+1)).val:0;
+ const bearDiv=ph.length>=2&&lastHigh>prevHigh&&sqzAtLastHigh<sqzAtPrevHigh&&sqzAtPrevHigh>0;
+ const volExhaustion=rvol>8&&(!bullCandle||bodyRatio<0.45||(nearRes&&!breakout));
  let risk=0,riskReasons=[];
  if(bearBreak){risk+=20;riskReasons.push('Breakdown swing low');}
  else if(sqz.color==='red'){risk+=12;riskReasons.push('SQZMOM merah');}
  else if(trendDir==='BEAR'){risk+=10;riskReasons.push('Tren BEAR');}
  if(last.c>e20[n]*1.18||momentum>30){risk+=12;riskReasons.push('Overextension');}
- if(rvol>8){risk+=8;riskReasons.push('Volume exhaustion');}
+ if(volExhaustion){risk+=8;riskReasons.push('Volume exhaustion (RVOL>8 + rejection/climax)');}
  if(nearRes&&!breakout){risk+=6;riskReasons.push('Dekat resistance');}
- if(bearDiv){risk+=10;riskReasons.push('Bearish divergence (harga naik, SQZ melemah)');}
+ if(bearDiv){risk+=10;riskReasons.push('Bearish divergence (pivot HH, SQZ LH)');}
 
  score=Math.max(0,Math.min(100,Math.round(score)));
  bearScore=Math.max(0,Math.min(100,Math.round(bearScore)));
@@ -627,7 +630,7 @@ function exportErrors(){
  const head=['contract','timeframe','error'],lines=[head.join(',')];
  errors.forEach(e=>lines.push([e.contract,e.timeframe,e.message].map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')));
  const blob=new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='gateio-scan-errors-v5.0.csv';a.click();URL.revokeObjectURL(url);
+ a.href=url;a.download='gateio-scan-errors-v5.1.csv';a.click();URL.revokeObjectURL(url);
 }
 document.querySelectorAll('#filterBar button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#filterBar button').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeFilter=b.dataset.filter;render()}));
 $('minscore').addEventListener('change',render);
@@ -637,7 +640,7 @@ function exportCSV(){
  let head=['contract','price','change24h','volume24h','score4h','bearScore4h','signal4h','bearSignal4h','sqzmom4h','sqzState4h','score1d','score1w','risk','rvol4h','oiChange4h','takerBuyShare','funding','availableTF'];
  let lines=[head.join(',')];
  for(const x of rows){let a=x.tf['4H'],d=x.tf['1D'],w=x.tf['1W'];lines.push([x.contract,x.last,x.change,x.volume,a?.score??'',a?.bearScore??'',a?.label??'',a?.bearLabel??'',a?.sqz?.label??'',a?.sqz?.sqzText??'',d?.score??'',w?.score??'',a?.riskLabel??'',a?.rvol??'',x.oiChange,x.takerBias,x.funding,x.availableTF].map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(','))}
- let blob=new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='gateio-smart-money-scan-v5.0.csv';a.click();URL.revokeObjectURL(url)
+ let blob=new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='gateio-smart-money-scan-v5.1.csv';a.click();URL.revokeObjectURL(url)
 }
 
 // Auto-load last saved scan on startup
