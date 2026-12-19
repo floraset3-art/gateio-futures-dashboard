@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Smart Money Opportunity Hunter (v2 + SQZMOM_LB)</title>
+<title>Smart Money Opportunity Hunter (v3 + SQZMOM_LB)</title>
 <style>
 :root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#263a55;--txt:#e8f0fb;--muted:#91a4bd;--green:#26d69a;--red:#ff667a;--yellow:#f4c66a;--blue:#6bb8ff}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#07101d,#0c1728 55%,#091322);color:var(--txt);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
@@ -18,7 +18,7 @@ label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}select,b
 </style>
 </head>
 <body><div class="wrap">
-<header class="top"><div class="brand"><h1>SMART MONEY OPPORTUNITY HUNTER v2</h1><p>Gate.io USDT Perpetual · Swing setup scanner · 4H / 1D / 1W · + SQZMOM_LB</p></div><span class="tag">MANUAL SCAN · LONG FOCUS</span></header>
+<header class="top"><div class="brand"><h1>SMART MONEY OPPORTUNITY HUNTER v3</h1><p>Gate.io USDT Perpetual · Swing setup scanner · 4H / 1D / 1W · + SQZMOM_LB</p></div><span class="tag">MANUAL SCAN · LONG FOCUS</span></header>
 <section class="controls">
 <div><label>Universe</label><select id="universe"><option value="all">Semua kontrak USDT aktif</option></select></div>
 <div><label>Jumlah candle analisis</label><select id="bars"><option value="180">180 candle (lebih cepat)</option><option value="250" selected>250 candle (rekomendasi)</option><option value="400">400 candle (lebih dalam)</option></select></div>
@@ -322,7 +322,7 @@ async function worker(queue,tickers,bars,progress){
   updateCounters(progress.done,progress.total);
   setProgress(progress.done,progress.total,`Memproses ${contract} · berhasil ${rows.length} · gagal total ${progress.done-rows.length}`);
   if(progress.done%5===0){render();renderErrors()}
-  await sleep(120); // jeda ringan mencegah rate limit 429
+  await sleep(120);
  }
 }
 
@@ -356,8 +356,7 @@ function exportErrors(){
  if(!errors.length){alert('Tidak ada error untuk diekspor');return}
  const head=['contract','timeframe','error'],lines=[head.join(',')];
  errors.forEach(e=>lines.push([e.contract,e.timeframe,e.message].map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')));
- const blob=new Blob([lines.join('
-')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ const blob=new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='gateio-scan-errors.csv';a.click();URL.revokeObjectURL(url);
 }
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeFilter=b.dataset.filter;render()}));
@@ -367,7 +366,6 @@ function exportCSV(){
  let head=['contract','price','change24h','score4h','signal4h','sqzmom4h','sqzState4h','score1d','signal1d','score1w','signal1w','risk','rvol4h','oiChange4h','takerBuyShare','funding','availableTF','tfErrors'];
  let lines=[head.join(',')];
  for(const x of rows){let a=x.tf['4H'],d=x.tf['1D'],w=x.tf['1W'];lines.push([x.contract,x.last,x.change,a?.score??'',a?.label??'',a?.sqz?.label??'',a?.sqz?.sqzText??'',d?.score??'',d?.label??'',w?.score??'',w?.label??'',a?.riskLabel??'',a?.rvol??'',x.oiChange,x.takerBias,x.funding,x.availableTF,JSON.stringify(x.tfErrors)].map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(','))}
- let blob=new Blob([lines.join('
-')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='gateio-smart-money-scan-v2.csv';a.click();URL.revokeObjectURL(url)
+ let blob=new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='gateio-smart-money-scan-v3.csv';a.click();URL.revokeObjectURL(url)
 }
 </script></body></html>
