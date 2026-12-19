@@ -2,46 +2,84 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Smart Money Opportunity Hunter (v3 + SQZMOM_LB)</title>
+<title>Smart Money Opportunity Hunter (v4 Dual Scan + SQZMOM_LB)</title>
 <style>
 :root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#263a55;--txt:#e8f0fb;--muted:#91a4bd;--green:#26d69a;--red:#ff667a;--yellow:#f4c66a;--blue:#6bb8ff}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#07101d,#0c1728 55%,#091322);color:var(--txt);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
-.wrap{max-width:1500px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand h1{font-size:25px;margin:0 0 4px}.brand p{margin:0;color:var(--muted)}.tag{border:1px solid #28634f;color:#70e4b8;background:#102c2a;padding:6px 11px;border-radius:20px;font-size:12px}
+.wrap{max-width:1540px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand h1{font-size:25px;margin:0 0 4px}.brand p{margin:0;color:var(--muted)}.tag{border:1px solid #28634f;color:#70e4b8;background:#102c2a;padding:6px 11px;border-radius:20px;font-size:12px}
 .controls,.panel,.kpi{background:rgba(16,29,48,.94);border:1px solid var(--line);border-radius:14px}.controls{padding:15px;margin:20px 0;display:flex;gap:12px;align-items:end;flex-wrap:wrap}
-label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}select,button{background:#172941;color:var(--txt);border:1px solid #35506f;border-radius:9px;padding:10px 13px;font:inherit}button{cursor:pointer;font-weight:700}button.primary{background:linear-gradient(110deg,#087d62,#159b79);border:0;color:white;padding:11px 22px}button:disabled{opacity:.5;cursor:wait}.hint{color:var(--muted);font-size:12px;max-width:420px}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}select,button,input[type="text"]{background:#172941;color:var(--txt);border:1px solid #35506f;border-radius:9px;padding:10px 13px;font:inherit}input[type="text"]{min-width:190px}button{cursor:pointer;font-weight:700}button.primary{background:linear-gradient(110deg,#087d62,#159b79);border:0;color:white;padding:11px 22px}button:disabled{opacity:.5;cursor:wait}.hint{color:var(--muted);font-size:12px;max-width:440px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:12px;margin-bottom:18px}.kpi{padding:14px}.kpi small{color:var(--muted)}.kpi strong{display:block;font-size:23px;margin-top:3px;font-variant-numeric:tabular-nums}
 .panel{padding:16px;margin-bottom:16px}.progressline{height:8px;background:#1b2d43;border-radius:20px;overflow:hidden;margin:10px 0}.progressline span{display:block;height:100%;width:0;background:linear-gradient(90deg,#13a67c,#72e6bb);transition:width .2s}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.muted{color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.filters button{padding:7px 11px;font-size:12px}.filters button.active{border-color:var(--green);color:#7be6bd}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:1100px}th,td{padding:11px 10px;border-bottom:1px solid #20334c;text-align:left;white-space:nowrap}th{color:#a9bad0;background:#13243a;position:sticky;top:0;font-size:12px}td{font-variant-numeric:tabular-nums}tr:hover td{background:#14263c}.coin{font-weight:800;color:#f4f8ff}.score{font-weight:800;color:#7ce4b9}.pill{display:inline-block;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:700;background:#1c3048;color:#bdd2e8}.pill.green{background:#10382f;color:#6ce2b4}.pill.yellow{background:#40351d;color:#f3cf78}.pill.red{background:#421f2b;color:#ff8a99}
-.details{display:none;padding:12px;background:#0c192a;border:1px solid var(--line);border-radius:10px;margin-top:8px;white-space:normal;min-width:280px}.details.open{display:block}.detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.detailbox{background:#14263c;padding:9px;border-radius:8px}.detailbox small{display:block;color:var(--muted)}.foot{color:var(--muted);font-size:12px;line-height:1.6;margin-top:16px}.status{color:var(--yellow);min-height:20px}.error{color:#ff8795}.good{color:#6fe2b7}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.muted{color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.filters button{padding:7px 11px;font-size:12px}.filters button.active{border-color:var(--green);color:#7be6bd}.filters button.bear.active{border-color:var(--red);color:#ff8a99}
+.mode-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.mode-tabs button{padding:9px 16px;font-size:13px}.mode-tabs button.active-long{background:#10382f;border-color:var(--green);color:#7be6bd}.mode-tabs button.active-bear{background:#421f2b;border-color:var(--red);color:#ff8a99}
+.toggles{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#0d1a2c;border:1px solid #20334c;border-radius:10px;padding:10px 13px;margin:10px 0 14px;font-size:13px}
+.toggles label{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--txt);cursor:pointer;user-select:none}
+.toggles input[type="checkbox"]{width:15px;height:15px;accent-color:var(--green);cursor:pointer}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:1160px}th,td{padding:11px 10px;border-bottom:1px solid #20334c;text-align:left;white-space:nowrap}th{color:#a9bad0;background:#13243a;position:sticky;top:0;font-size:12px}td{font-variant-numeric:tabular-nums}tr:hover td{background:#14263c}.coin{font-weight:800;color:#f4f8ff}.score{font-weight:800;color:#7ce4b9}.score-bear{font-weight:800;color:#ff8a99}.pill{display:inline-block;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:700;background:#1c3048;color:#bdd2e8}.pill.green{background:#10382f;color:#6ce2b4}.pill.yellow{background:#40351d;color:#f3cf78}.pill.red{background:#421f2b;color:#ff8a99}
+.details{display:none;padding:12px;background:#0c192a;border:1px solid var(--line);border-radius:10px;margin-top:8px;white-space:normal;min-width:300px}.details.open{display:block}.detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.detailbox{background:#14263c;padding:9px;border-radius:8px}.detailbox small{display:block;color:var(--muted)}
+.extlink{display:inline-block;background:#1c3048;color:#7ce4b9;border:1px solid #2d554a;text-decoration:none;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:700;margin-right:6px}.extlink:hover{background:#233d5c}
+.foot{color:var(--muted);font-size:12px;line-height:1.6;margin-top:16px}.status{color:var(--yellow);min-height:20px}.error{color:#ff8795}.good{color:#6fe2b7}
 @media(max-width:800px){.wrap{padding:13px}.kpis{grid-template-columns:repeat(2,1fr)}.brand h1{font-size:21px}.detailgrid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body><div class="wrap">
-<header class="top"><div class="brand"><h1>SMART MONEY OPPORTUNITY HUNTER v3</h1><p>Gate.io USDT Perpetual · Swing setup scanner · 4H / 1D / 1W · + SQZMOM_LB</p></div><span class="tag">MANUAL SCAN · LONG FOCUS</span></header>
+<header class="top"><div class="brand"><h1>SMART MONEY OPPORTUNITY HUNTER v4</h1><p>Gate.io USDT Perpetual · Dual Scan (Long &amp; Hindari/Bearish) · 4H / 1D / 1W · + SQZMOM_LB</p></div><span class="tag">MANUAL SCAN · AUTO-SAVE LOCAL</span></header>
 <section class="controls">
-<div><label>Universe</label><select id="universe"><option value="all">Semua kontrak USDT aktif</option></select></div>
+<div><label>Volume Min 24J (Pra-Scan)</label><select id="minVol">
+<option value="0">Semua Volume (1000+ kontrak)</option>
+<option value="500000">≥ $500K</option>
+<option value="1000000" selected>≥ $1 Juta (rekomendasi)</option>
+<option value="5000000">≥ $5 Juta (likuid)</option>
+<option value="10000000">≥ $10 Juta (top likuid)</option>
+</select></div>
 <div><label>Jumlah candle analisis</label><select id="bars"><option value="180">180 candle (lebih cepat)</option><option value="250" selected>250 candle (rekomendasi)</option><option value="400">400 candle (lebih dalam)</option></select></div>
-<div><label>Filter hasil</label><select id="minscore"><option value="0">Semua skor</option><option value="50">Skor ≥ 50</option><option value="65" selected>Skor ≥ 65</option><option value="75">Skor ≥ 75</option><option value="85">Skor ≥ 85</option></select></div>
+<div><label>Filter skor (4H)</label><select id="minscore"><option value="0">Semua skor</option><option value="50">Skor ≥ 50</option><option value="65" selected>Skor ≥ 65</option><option value="75">Skor ≥ 75</option><option value="85">Skor ≥ 85</option></select></div>
 <button class="primary" id="scanBtn" onclick="startScan()">▶ SCAN SEKARANG</button>
 <button onclick="exportCSV()">EXPORT CSV</button>
-<button onclick="location.reload()">RESET</button>
-<div class="hint">Memindai semua kontrak aktif. Kecepatan bergantung jumlah kontrak, respons API, dan batas akses Gate.io. Jangan tutup tab saat scan berjalan.</div>
+<button onclick="clearSaved()">HAPUS CACHE</button>
+<div class="hint">Semua dropdown dipilih manual. Volume minimum menyaring kontrak <b>sebelum</b> scan agar proses jauh lebih cepat dan minim rate limit.</div>
 </section>
+
 <section class="panel"><div class="row" style="justify-content:space-between"><strong>PROGRES PEMINDAIAN</strong><span id="progressText" class="muted">Belum dimulai</span></div><div class="progressline"><span id="progressBar"></span></div><div id="status" class="status">Klik SCAN SEKARANG untuk mengambil data terbaru.</div></section>
+
 <section class="kpis">
-<div class="kpi"><small>Kontrak aktif</small><strong id="kAll">—</strong></div>
-<div class="kpi"><small>Sudah dianalisis</small><strong id="kDone">0</strong></div>
+<div class="kpi"><small>Kontrak dipindai</small><strong id="kAll">—</strong></div>
+<div class="kpi"><small>Berhasil dianalisis</small><strong id="kDone">0</strong></div>
 <div class="kpi"><small>Lengkap (3 TF)</small><strong id="kFull">0</strong></div>
 <div class="kpi"><small>Parsial (1–2 TF)</small><strong id="kPartial">0</strong></div>
 <div class="kpi"><small>Gagal total</small><strong id="kFailed">0</strong></div>
 <div class="kpi"><small>Early / Accumulation</small><strong id="kEarly">0</strong></div>
 <div class="kpi"><small>Pre-pump / Breakout</small><strong id="kPump">0</strong></div>
-<div class="kpi"><small>Reversal warning</small><strong id="kRisk">0</strong></div>
+<div class="kpi"><small>Hindari / Bearish</small><strong id="kRisk">0</strong></div>
 </section>
+
 <section class="panel">
-<div class="row" style="justify-content:space-between"><div><strong>RANKING OPPORTUNITY</strong><div class="muted" style="font-size:12px">Klik baris koin untuk melihat alasan skor dan kondisi indikator (termasuk SQZMOM_LB).</div></div><div class="row"><select id="sort"><option value="score">Skor tertinggi</option><option value="change">Perubahan 24 jam</option><option value="volume">Volume 24 jam</option></select></div></div>
-<div class="filters">
+<div class="mode-tabs">
+<button id="tabLong" class="active-long" onclick="setMode('LONG')">🚀 PELUANG BELI (LONG)</button>
+<button id="tabBear" onclick="setMode('BEAR')">⛔ JUAL / HINDARI BELI (BEARISH)</button>
+</div>
+
+<div class="row" style="justify-content:space-between">
+<div><strong id="tableTitle">RANKING OPPORTUNITY (LONG)</strong><div class="muted" style="font-size:12px">Klik baris koin untuk detail indikator, alasan skor, dan tombol buka chart langsung.</div></div>
+<div class="row">
+<input type="text" id="searchBox" placeholder="Cari koin (mis. INIT, BTC)..." oninput="render()">
+<select id="sort" onchange="render()">
+<option value="score">Skor tertinggi</option>
+<option value="change">Perubahan 24 jam</option>
+<option value="volume">Volume 24 jam</option>
+</select>
+</div>
+</div>
+
+<div class="toggles">
+<label><input type="checkbox" id="hidePartial" onchange="render()"> Sembunyikan PARTIAL (Wajib 3 TF Lengkap)</label>
+<label><input type="checkbox" id="mtfOnly" onchange="render()"> Filter MTF (Searah 4H &amp; 1D ≥ 50)</label>
+<label><input type="checkbox" id="antiFomo" onchange="render()"> Anti-FOMO (Sembunyikan 24H % &gt; +20%)</label>
+<span id="resultCount" class="muted" style="margin-left:auto">0 koin ditampilkan</span>
+</div>
+
+<div class="filters" id="filterBar">
 <button class="active" data-filter="ALL">ALL</button>
 <button data-filter="EARLY REVERSAL">EARLY REVERSAL</button>
 <button data-filter="ACCUMULATION">ACCUMULATION</button>
@@ -49,13 +87,15 @@ label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}select,b
 <button data-filter="BREAKOUT">BREAKOUT</button>
 <button data-filter="MOMENTUM">MOMENTUM</button>
 <button data-filter="SQZ_BULL">SQZ RELEASE BULL</button>
-<button data-filter="RISK">RISK WARNING</button>
+<button data-filter="RISK" class="bear">RISK WARNING</button>
 </div>
-<div class="tablewrap"><table><thead><tr><th>#</th><th>CONTRACT</th><th>PRICE</th><th>24H %</th><th>OPPORTUNITY</th><th>SIGNAL</th><th>SQZMOM 4H</th><th>4H</th><th>1D</th><th>1W</th><th>RISK</th></tr></thead><tbody id="results"><tr><td colspan="11" class="muted">Belum ada hasil. Jalankan scan manual.</td></tr></tbody></table></div>
+
+<div class="tablewrap"><table><thead><tr><th>#</th><th>CONTRACT</th><th>PRICE</th><th>24H %</th><th>VOL 24H</th><th id="thScore">SCORE</th><th>SIGNAL</th><th>SQZMOM 4H</th><th>4H</th><th>1D</th><th>1W</th><th>RISK</th></tr></thead><tbody id="results"><tr><td colspan="12" class="muted">Belum ada hasil. Jalankan scan manual.</td></tr></tbody></table></div>
 </section>
+
 <section class="panel">
  <div class="row" style="justify-content:space-between">
-  <div><strong>LAPORAN ERROR &amp; DATA PARSIAL</strong><div class="muted" style="font-size:12px">Kontrak yang masih punya data 4H/1D/1W tetap disimpan. Error per timeframe dicatat di sini.</div></div>
+  <div><strong>LAPORAN ERROR &amp; DATA PARSIAL</strong><div class="muted" style="font-size:12px">Kontrak baru (&lt;30 candle 1W) tetap disimpan sebagai PARTIAL. Error per timeframe dicatat di sini.</div></div>
   <button onclick="exportErrors()">EXPORT ERROR CSV</button>
  </div>
  <div id="errorSummary" class="muted" style="margin-top:10px">Belum ada laporan error.</div>
@@ -63,17 +103,20 @@ label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}select,b
   <table style="min-width:700px"><thead><tr><th>CONTRACT</th><th>TIMEFRAME</th><th>ERROR</th></tr></thead><tbody id="errorRows"><tr><td colspan="3" class="muted">Belum ada error.</td></tr></tbody></table>
  </div>
 </section>
-<div class="foot"><b>Catatan metodologi:</b> skor adalah ranking heuristik, bukan probabilitas profit. SMC, Ichimoku, EMA, SQZMOM_LB (Squeeze Momentum), struktur dan trendline dihitung secara algoritmik dari candle historis. CVD agresor kumulatif belum dihitung; OI dan taker buy share hanya ditampilkan bila tersedia. Tidak ada jaminan mendeteksi whale atau pump.
-<br><span>Data publik Gate.io API v4. Candle terakhir yang belum selesai dikeluarkan dari analisis. Setiap timeframe diproses terpisah: kegagalan 1W tidak membuang hasil 4H/1D. Retry otomatis dan jeda ringan dilakukan untuk mengurangi HTTP 429.</span></div>
+<div class="foot"><b>Catatan metodologi:</b> skor adalah ranking heuristik, bukan probabilitas profit. SMC, Ichimoku, EMA, SQZMOM_LB (Squeeze Momentum), struktur dan trendline dihitung secara algoritmik dari candle historis. Data tersimpan otomatis di browser (<code>localStorage</code>) agar tidak hilang saat refresh.
+<br><span>Data publik Gate.io API v4. Candle terakhir yang belum selesai dikeluarkan dari analisis. Setiap timeframe diproses terpisah.</span></div>
 </div>
+
 <script>
 const API='https://api.gateio.ws/api/v4';
-let rows=[],activeFilter='ALL',busy=false,allContracts=[],errors=[];
+const STORAGE_KEY='smoh_v4_last_scan';
+let rows=[],activeFilter='ALL',activeMode='LONG',busy=false,allContracts=[],errors=[];
 const $=id=>document.getElementById(id);
 const num=x=>{const n=Number(x);return Number.isFinite(n)?n:0};
 const pct=x=>(x>=0?'+':'')+x.toFixed(2)+'%';
-
+const fmtVol=x=>x>=1e9?'$'+(x/1e9).toFixed(2)+'B':x>=1e6?'$'+(x/1e6).toFixed(2)+'M':x>=1e3?'$'+(x/1e3).toFixed(0)+'K':'$'+x.toFixed(0);
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
 async function get(path,timeout=20000,retries=2){
  let lastError;
  for(let attempt=0;attempt<=retries;attempt++){
@@ -98,87 +141,46 @@ async function get(path,timeout=20000,retries=2){
 }
 
 function ema(a,p){let k=2/(p+1),v=a[0];const out=[v];for(let i=1;i<a.length;i++){v=a[i]*k+v*(1-k);out.push(v)}return out}
-function sma(a,p){
- const out=new Array(a.length).fill(null);
- let sum=0;
- for(let i=0;i<a.length;i++){
-  sum+=a[i];
-  if(i>=p)sum-=a[i-p];
-  if(i>=p-1)out[i]=sum/p;
- }
- return out;
-}
-function stdev(a,p){
- const out=new Array(a.length).fill(null);
- const m=sma(a,p);
- for(let i=p-1;i<a.length;i++){
-  let ss=0;
-  for(let j=i-p+1;j<=i;j++){const d=a[j]-m[i];ss+=d*d;}
-  out[i]=Math.sqrt(ss/p);
- }
- return out;
-}
+function sma(a,p){const out=new Array(a.length).fill(null);let sum=0;for(let i=0;i<a.length;i++){sum+=a[i];if(i>=p)sum-=a[i-p];if(i>=p-1)out[i]=sum/p;}return out;}
+function stdev(a,p){const out=new Array(a.length).fill(null),m=sma(a,p);for(let i=p-1;i<a.length;i++){let ss=0;for(let j=i-p+1;j<=i;j++){const d=a[j]-m[i];ss+=d*d;}out[i]=Math.sqrt(ss/p);}return out;}
 function linregLast(arr){
- const len=arr.length;
- if(len<2)return arr[len-1]||0;
+ const len=arr.length;if(len<2)return arr[len-1]||0;
  let sumX=0,sumY=0,sumXY=0,sumXX=0;
- for(let i=0;i<len;i++){
-  sumX+=i;sumY+=arr[i];sumXY+=i*arr[i];sumXX+=i*i;
- }
- const denom=len*sumXX-sumX*sumX;
- if(denom===0)return arr[len-1];
- const slope=(len*sumXY-sumX*sumY)/denom;
- const intercept=(sumY-slope*sumX)/len;
+ for(let i=0;i<len;i++){sumX+=i;sumY+=arr[i];sumXY+=i*arr[i];sumXX+=i*i;}
+ const denom=len*sumXX-sumX*sumX;if(denom===0)return arr[len-1];
+ const slope=(len*sumXY-sumX*sumY)/denom,intercept=(sumY-slope*sumX)/len;
  return intercept+slope*(len-1);
 }
 function avg(a){return a.reduce((x,y)=>x+y,0)/Math.max(1,a.length)}
 function highest(a,s,e){const start=Math.max(0,s);return e>start?Math.max(...a.slice(start,e)):a[a.length-1]||0}
 function lowest(a,s,e){const start=Math.max(0,s);return e>start?Math.min(...a.slice(start,e)):a[a.length-1]||0}
 
-// Fixed Ichimoku: safe indexing even if array length < 52
 function ichimoku(c){
- const n=c.length;
- const highs=c.map(x=>x.h),lows=c.map(x=>x.l);
+ const n=c.length,highs=c.map(x=>x.h),lows=c.map(x=>x.l);
  const mid=(p,end=n)=>(highest(highs,Math.max(0,end-p),end)+lowest(lows,Math.max(0,end-p),end))/2;
  const ten=mid(9),kij=mid(26),sa=(ten+kij)/2,sb=mid(52);
  return {ten,kij,sa,sb,cloud:Math.max(sa,sb),bull:sa>sb,priceAbove:c[n-1].c>Math.max(sa,sb),tk:ten>kij};
 }
 
-// Squeeze Momentum Indicator [LazyBear]
 function sqzmom(c,length=20,multBB=2.0,lengthKC=20,multKC=1.5){
  const n=c.length;
  if(n<Math.max(length,lengthKC)+2)return {val:0,prevVal:0,sqzOn:false,sqzOff:false,color:'maroon',label:'N/A',sqzText:'N/A'};
  const cl=c.map(x=>x.c),hi=c.map(x=>x.h),lo=c.map(x=>x.l);
  const tr=c.map((x,i)=>i===0?x.h-x.l:Math.max(x.h-x.l,Math.abs(x.h-c[i-1].c),Math.abs(x.l-c[i-1].c)));
- const basis=sma(cl,length),dev=stdev(cl,length);
- const maKC=sma(cl,lengthKC),rangeMA=sma(tr,lengthKC);
-
+ const basis=sma(cl,length),dev=stdev(cl,length),maKC=sma(cl,lengthKC),rangeMA=sma(tr,lengthKC);
  const delta=[];
  for(let i=0;i<n;i++){
-  const s=Math.max(0,i-lengthKC+1);
-  const hh=highest(hi,s,i+1),ll=lowest(lo,s,i+1);
-  const avgHL=(hh+ll)/2;
+  const s=Math.max(0,i-lengthKC+1),hh=highest(hi,s,i+1),ll=lowest(lo,s,i+1),avgHL=(hh+ll)/2;
   const base=maKC[i]!==null?maKC[i]:cl[i];
   delta.push(cl[i]-((avgHL+base)/2));
  }
-
  const val=linregLast(delta.slice(n-lengthKC,n));
  const prevVal=linregLast(delta.slice(Math.max(0,n-lengthKC-1),n-1));
-
- const i=n-1;
- const upperBB=basis[i]+multBB*dev[i],lowerBB=basis[i]-multBB*dev[i];
- const upperKC=maKC[i]+rangeMA[i]*multKC,lowerKC=maKC[i]-rangeMA[i]*multKC;
- const sqzOn=lowerBB>lowerKC&&upperBB<upperKC;
- const sqzOff=lowerBB<lowerKC&&upperBB>upperKC;
-
+ const i=n-1,upperBB=basis[i]+multBB*dev[i],lowerBB=basis[i]-multBB*dev[i],upperKC=maKC[i]+rangeMA[i]*multKC,lowerKC=maKC[i]-rangeMA[i]*multKC;
+ const sqzOn=lowerBB>lowerKC&&upperBB<upperKC,sqzOff=lowerBB<lowerKC&&upperBB>upperKC;
  let color='maroon',label='Merah Tua';
- if(val>0){
-  if(val>prevVal){color='lime';label='Hijau Terang';}
-  else{color='green';label='Hijau Tua';}
- }else{
-  if(val<prevVal){color='red';label='Merah Terang';}
-  else{color='maroon';label='Merah Tua';}
- }
+ if(val>0){if(val>prevVal){color='lime';label='Hijau Terang';}else{color='green';label='Hijau Tua';}}
+ else{if(val<prevVal){color='red';label='Merah Terang';}else{color='maroon';label='Merah Tua';}}
  const sqzText=sqzOn?'Squeeze ON (+)':sqzOff?'Release (+)':'Normal';
  return {val,prevVal,sqzOn,sqzOff,color,label,sqzText};
 }
@@ -205,36 +207,54 @@ function analyze(c){
  const trendBreak=trendDenom>0&&((lastHigh-prevHigh)/trendDenom)<0&&last.c>lastHigh;
  const hhll=ph.length>=2&&pl.length>=2&&ph.at(-1).p>ph.at(-2).p&&pl.at(-1).p>pl.at(-2).p;
  const consolidation=(highest(c.map(x=>x.h),Math.max(0,n-24),n)-lowest(c.map(x=>x.l),Math.max(0,n-24),n))/last.c<.18;
- const rangePct=(highest(c.map(x=>x.h),Math.max(0,n-20),n)-lowest(c.map(x=>x.l),Math.max(0,n-20),n))/last.c;
  const momentum=(cl[n]/cl[Math.max(0,n-6)]-1)*100,change=(cl[n]/cl[Math.max(0,n-42)]-1)*100;
 
- let score=0,reasons=[],risk=0;
+ let score=0,reasons=[],risk=0,bearScore=0,bearReasons=[];
  function add(ok,pts,reason){if(ok){score+=pts;reasons.push(reason)}}
+ function addB(ok,pts,reason){if(ok){bearScore+=pts;bearReasons.push(reason)}}
+
  add(sweep,10,'Bullish liquidity sweep');add(choch,12,'Bullish CHoCH');add(bos,12,'Bullish BOS');add(hhll,8,'Higher High + Higher Low');
  add(nearSup&&consolidation,5,'Dekat zona support / base');add(breakout,8,'Close breakout swing high');add(trendBreak,6,'Descending trendline breakout');
  add(ichi.tk,5,'Tenkan di atas Kijun');add(ichi.bull,4,'Future Kumo bullish');add(ichi.priceAbove,6,'Harga di atas Kumo');
  add(emaBull,4,'EMA 9 > EMA 20');add(emaMid,5,'EMA 20 > EMA 50');add(emaLong,3,'EMA 50 > EMA 100');add(emaBig,3,'EMA 100 > EMA 200');add(emaCross,3,'EMA 9/20 bullish cross');
  add(rvol>=1.5,5,'Volume relatif meningkat');add(qRvol>=1.5,3,'Quote turnover meningkat');
-
- // Integrasi SQZMOM_LB ke skor & risiko
  add(sqz.sqzOff&&sqz.color==='lime',10,'SQZMOM Release Bullish (Hijau Terang)');
  add(!sqz.sqzOff&&sqz.color==='lime',5,'SQZMOM Momentum Naik (Hijau Terang)');
  add(sqz.sqzOn,3,'SQZMOM Squeeze ON (Energi terkumpul)');
- if(sqz.color==='red'){risk+=10;reasons.push('Peringatan: SQZMOM Merah Terang (tekanan jual kuat)');}
 
+ // Bearish / Hindari Beli scoring
+ addB(bearBreak,20,'Breakdown swing low');
+ addB(sqz.sqzOff&&sqz.color==='red',18,'SQZMOM Release Bearish (Merah Terang)');
+ addB(!sqz.sqzOff&&sqz.color==='red',12,'SQZMOM Tekanan Jual (Merah Terang)');
+ addB(last.c<e20[n],10,'Harga di bawah EMA 20');
+ addB(last.c<e50[n],12,'Harga di bawah EMA 50');
+ addB(last.c<e200[n],10,'Harga di bawah EMA 200');
+ addB(!ichi.priceAbove,8,'Harga di bawah Kumo');
+ addB(!emaBull,6,'EMA 9 < EMA 20');
+ addB(e50[n]<e200[n],8,'Death cross (EMA 50 < 200)');
+ if(sqz.color==='red')risk+=10;
  if(!bos&&!choch&&!sweep&&!breakout&&!hhll)risk+=12;
  if(last.c<e20[n])risk+=5;if(last.c<e50[n])risk+=5;if(bearBreak)risk+=18;
  if(last.c>e20[n]*1.18)risk+=8;if(momentum>35)risk+=7;if(rvol>8)risk+=8;
  if(nearRes&&!breakout)risk+=5;
+
  score=Math.max(0,Math.min(100,Math.round(score)));
+ bearScore=Math.max(0,Math.min(100,Math.round(bearScore)));
+
  let label='DEVELOPING';
  if(score>=75&&breakout)label='BREAKOUT';
  else if(score>=70&&momentum>4)label='PRE-PUMP';
  else if(score>=65&&hhll&&emaBull)label='MOMENTUM';
  else if(score>=55&&(sweep||choch||bos))label='EARLY REVERSAL';
  else if(score>=50&&consolidation&&rvol>1.2)label='ACCUMULATION';
+
+ let bearLabel='NETRAL';
+ if(bearScore>=70&&bearBreak)bearLabel='BREAKDOWN';
+ else if(bearScore>=60&&sqz.color==='red')bearLabel='AVOID / SELL';
+ else if(bearScore>=45)bearLabel='WEAK / BEARISH';
+
  let riskLabel=risk>=25?'HIGH':risk>=12?'MEDIUM':'LOW';
- return {score,label,risk,riskLabel,reasons,ema:{e9:e9[n],e20:e20[n],e50:e50[n],e100:e100[n],e200:e200[n],bull:emaBull,mid:emaMid},ichi:{...ichi},sqz,smc:{sweep,choch,bos,hhll,breakout,trendBreak,lastHigh,lastLow},sr:{support:support.at(-1)||0,resistance:resistance.at(-1)||0,nearSup,nearRes},rvol,qRvol,momentum,change,consolidation,rangePct,candleCount:c.length};
+ return {score,bearScore,label,bearLabel,risk,riskLabel,reasons,bearReasons,ema:{e9:e9[n],e20:e20[n],e50:e50[n],e100:e100[n],e200:e200[n],bull:emaBull,mid:emaMid},ichi:{...ichi},sqz,smc:{sweep,choch,bos,hhll,breakout,trendBreak,bearBreak,lastHigh,lastLow},sr:{support:support.at(-1)||0,resistance:resistance.at(-1)||0,nearSup,nearRes},rvol,qRvol,momentum,change,consolidation,candleCount:c.length};
 }
 
 function parseCandles(a){
@@ -243,6 +263,7 @@ function parseCandles(a){
   .filter(x=>x.t>0&&x.h>0&&x.l>0&&x.c>0).sort((a,b)=>a.t-b.t);
 }
 function addError(contract,timeframe,message){errors.push({contract,timeframe,message:String(message||'Unknown error').slice(0,220)})}
+
 async function analyzeContract(contract,ticker,bars){
  const out={contract,last:num(ticker.last),change:num(ticker.change_percentage),volume:num(ticker.volume_24h_quote||ticker.volume_24h),funding:num(ticker.funding_rate),tf:{},tfErrors:{},oiChange:null,takerBias:null};
  const tfs=[['4h','4H',14400],['1d','1D',86400],['7d','1W',604800]];
@@ -260,12 +281,12 @@ async function analyzeContract(contract,ticker,bars){
    if(old>0)out.oiChange=(cur/old-1)*100;
    const buy=num(b.long_taker_size),sell=num(b.short_taker_size);if(buy+sell>0)out.takerBias=buy/(buy+sell);
   }
- }catch(e){/* optional */}
+ }catch(e){}
  out.availableTF=Object.keys(out.tf).length;
  return out;
 }
 
-function primaryScore(x){return x.tf['4H']?.score ?? x.tf['1D']?.score ?? x.tf['1W']?.score ?? 0}
+function primaryScore(x){return activeMode==='BEAR'?(x.tf['4H']?.bearScore??0):(x.tf['4H']?.score??x.tf['1D']?.score??x.tf['1W']?.score??0)}
 function statusText(s){return s==='HIGH'?'red':s==='MEDIUM'?'yellow':'green'}
 function sqzPill(sqz){
  if(!sqz)return '—';
@@ -273,42 +294,123 @@ function sqzPill(sqz){
  return `<span class="pill ${cls}">${sqz.sqzOn?'● ':'+ '}${sqz.label}</span>`;
 }
 
-function render(){
- let data=[...rows],min=num($('minscore').value);
- data=data.filter(x=>primaryScore(x)>=min);
- if(activeFilter!=='ALL'){
-  if(activeFilter==='RISK')data=data.filter(x=>(x.tf['4H']?.risk||0)>=25);
-  else if(activeFilter==='SQZ_BULL')data=data.filter(x=>x.tf['4H']?.sqz?.sqzOff&&x.tf['4H']?.sqz?.color==='lime');
-  else data=data.filter(x=>x.tf['4H']?.label===activeFilter);
- }
- let sort=$('sort').value;
- data.sort((a,b)=>sort==='change'?b.change-a.change:sort==='volume'?b.volume-a.volume:primaryScore(b)-primaryScore(a));
- $('results').innerHTML=data.length?data.map((x,i)=>{
-  let a=x.tf['4H'],d=x.tf['1D'],w=x.tf['1W'],id='d'+i;
-  const cell=(v)=>v?`${v.score} · ${v.label}`:'<span class="error">Tidak tersedia</span>';
-  return `<tr onclick="document.getElementById('${id}').classList.toggle('open')"><td>${i+1}</td><td class="coin">${x.contract}${x.availableTF<3?' <span class="pill yellow">PARTIAL</span>':''}</td><td>${x.last}</td><td style="color:${x.change>=0?'var(--green)':'var(--red)'}">${pct(x.change)}</td><td class="score">${a?a.score+'/100':primaryScore(x)+'*'}</td><td>${a?`<span class="pill ${a.score>=70?'green':a.score>=50?'yellow':''}">${a.label}</span>`:'<span class="pill red">NO 4H</span>'}</td><td>${sqzPill(a?.sqz)}</td><td>${a?`<span class="pill ${a.score>=65?'green':''}">${a.score}</span>`:'—'}</td><td>${cell(d)}</td><td>${cell(w)}</td><td>${a?`<span class="pill ${statusText(a.riskLabel)}">${a.riskLabel}</span>`:'—'}</td></tr>
-  <tr><td colspan="11" style="padding:0"><div id="${id}" class="details"><div class="detailgrid">
-  ${a?`<div class="detailbox"><small>EMA 9 / 20 / 50 / 100 / 200 (4H)</small>${[a.ema.e9,a.ema.e20,a.ema.e50,a.ema.e100,a.ema.e200].map(v=>v.toPrecision(6)).join(' / ')}</div><div class="detailbox"><small>Ichimoku 4H</small>TK ${a.ichi.tk?'Bull':'Bear'} · Kumo ${a.ichi.bull?'Bull':'Bear'} · Harga ${a.ichi.priceAbove?'di atas':'di bawah'} Kumo</div><div class="detailbox"><small>SQZMOM_LB 4H</small>${a.sqz.sqzText} · ${a.sqz.label} (${a.sqz.val.toPrecision(4)})</div><div class="detailbox"><small>Volume 4H RVOL</small>${a.rvol.toFixed(2)}x · Turnover ${a.qRvol.toFixed(2)}x</div><div class="detailbox"><small>SMC</small>${['sweep','choch','bos','hhll','breakout','trendBreak'].filter(k=>a.smc[k]).join(', ')||'Belum ada konfirmasi'}</div><div class="detailbox"><small>Support / Resistance</small>${a.sr.support||'—'} / ${a.sr.resistance||'—'}</div>`:`<div class="detailbox">Data 4H tidak tersedia: ${x.tfErrors['4H']||'Tidak dianalisis'}</div>`}
-  <div class="detailbox"><small>OI change 4H</small>${x.oiChange===null?'Tidak tersedia':pct(x.oiChange)}</div><div class="detailbox"><small>Taker buy share</small>${x.takerBias===null?'Tidak tersedia':(x.takerBias*100).toFixed(1)+'%'}</div><div class="detailbox"><small>Funding (ticker)</small>${(x.funding*100).toFixed(4)}%</div>
-  </div><p><b>Jumlah candle berhasil:</b> 4H ${a?.candleCount??0} · 1D ${d?.candleCount??0} · 1W ${w?.candleCount??0}</p>
-  <p><b>Error timeframe:</b> ${Object.entries(x.tfErrors).map(([k,v])=>`${k}: ${v}`).join(' · ')||'Tidak ada'}</p>
-  <p><b>Alasan skor 4H:</b> ${a?.reasons.join(' · ')||'Data 4H tidak tersedia / belum ada konfirmasi bullish kuat'}</p>
-  <p><b>1D:</b> ${d?.reasons.join(' · ')||x.tfErrors['1D']||'Tidak tersedia'}. <b>1W:</b> ${w?.reasons.join(' · ')||x.tfErrors['1W']||'Tidak tersedia'}.</p></div></td></tr>`;
- }).join(''):`<tr><td colspan="11" class="muted">Tidak ada hasil sesuai filter. Kontrak parsial tetap tersimpan; pilih "Semua skor" untuk melihat yang belum memiliki data 4H.</td></tr>`;
+function setMode(mode){
+ activeMode=mode;
+ $('tabLong').className=mode==='LONG'?'active-long':'';
+ $('tabBear').className=mode==='BEAR'?'active-bear':'';
+ $('tableTitle').textContent=mode==='LONG'?'RANKING OPPORTUNITY (LONG)':'DAFTAR JUAL / HINDARI BELI (BEARISH)';
+ $('thScore').textContent=mode==='LONG'?'OPPORTUNITY':'BEAR SCORE';
+ activeFilter='ALL';
+ document.querySelectorAll('#filterBar button').forEach(b=>b.classList.toggle('active',b.dataset.filter==='ALL'));
+ $('filterBar').style.display=mode==='LONG'?'flex':'none';
+ render();
 }
 
-function updateCounters(processed,total){
- const success=rows.filter(x=>x.availableTF>0).length,full=rows.filter(x=>x.availableTF===3).length,partial=rows.filter(x=>x.availableTF>0&&x.availableTF<3).length,failed=processed-success;
+function render(){
+ let data=[...rows],min=num($('minscore').value);
+ const q=($('searchBox').value||'').trim().toUpperCase();
+ const hidePartial=$('hidePartial').checked;
+ const mtfOnly=$('mtfOnly').checked;
+ const antiFomo=$('antiFomo').checked;
+
+ if(q)data=data.filter(x=>x.contract.toUpperCase().includes(q));
+ if(hidePartial)data=data.filter(x=>x.availableTF===3);
+
+ if(activeMode==='LONG'){
+  data=data.filter(x=>primaryScore(x)>=min);
+  if(mtfOnly)data=data.filter(x=>(x.tf['4H']?.score||0)>=60&&(x.tf['1D']?.score||0)>=50);
+  if(antiFomo)data=data.filter(x=>x.change<=20);
+  if(activeFilter!=='ALL'){
+   if(activeFilter==='RISK')data=data.filter(x=>(x.tf['4H']?.risk||0)>=25);
+   else if(activeFilter==='SQZ_BULL')data=data.filter(x=>x.tf['4H']?.sqz?.sqzOff&&x.tf['4H']?.sqz?.color==='lime');
+   else data=data.filter(x=>x.tf['4H']?.label===activeFilter);
+  }
+ }else{
+  // Bearish / Avoid mode: show contracts with meaningful bearish score
+  data=data.filter(x=>(x.tf['4H']?.bearScore||0)>=Math.min(min,50));
+ }
+
+ let sort=$('sort').value;
+ data.sort((a,b)=>sort==='change'?(activeMode==='BEAR'?a.change-b.change:b.change-a.change):sort==='volume'?b.volume-a.volume:primaryScore(b)-primaryScore(a));
+ $('resultCount').textContent=`${data.length} koin ditampilkan`;
+
+ $('results').innerHTML=data.length?data.map((x,i)=>{
+  let a=x.tf['4H'],d=x.tf['1D'],w=x.tf['1W'],id='d'+i;
+  const tvSym=`GATEIO:${x.contract.replace('_','')}.P`;
+  const gateUrl=`https://www.gate.io/futures/USDT/${x.contract}`;
+  const tvUrl=`https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tvSym)}`;
+  const sc=activeMode==='BEAR'?(a?.bearScore??0):(a?a.score:primaryScore(x));
+  const sigLabel=activeMode==='BEAR'?(a?.bearLabel||'NO 4H'):(a?.label||'NO 4H');
+  const sigCls=activeMode==='BEAR'?(sc>=60?'red':'yellow'):(sc>=70?'green':sc>=50?'yellow':'');
+  const cell=(v)=>v?`${activeMode==='BEAR'?v.bearScore:v.score} · ${activeMode==='BEAR'?v.bearLabel:v.label}`:'<span class="error">Tidak tersedia</span>';
+
+  return `<tr onclick="document.getElementById('${id}').classList.toggle('open')">
+  <td>${i+1}</td>
+  <td class="coin">${x.contract}${x.availableTF<3?' <span class="pill yellow">PARTIAL</span>':''}</td>
+  <td>${x.last}</td>
+  <td style="color:${x.change>=0?'var(--green)':'var(--red)'}">${pct(x.change)}</td>
+  <td class="muted">${fmtVol(x.volume)}</td>
+  <td class="${activeMode==='BEAR'?'score-bear':'score'}">${sc}/100</td>
+  <td><span class="pill ${sigCls}">${sigLabel}</span></td>
+  <td>${sqzPill(a?.sqz)}</td>
+  <td>${a?`<span class="pill ${activeMode==='BEAR'?'red':(a.score>=65?'green':'')}">${activeMode==='BEAR'?a.bearScore:a.score}</span>`:'—'}</td>
+  <td>${cell(d)}</td>
+  <td>${cell(w)}</td>
+  <td>${a?`<span class="pill ${statusText(a.riskLabel)}">${a.riskLabel}</span>`:'—'}</td>
+  </tr>
+  <tr><td colspan="12" style="padding:0"><div id="${id}" class="details">
+  <div style="margin-bottom:10px">
+    <a class="extlink" href="${tvUrl}" target="_blank" rel="noopener">📈 Buka Chart TradingView</a>
+    <a class="extlink" href="${gateUrl}" target="_blank" rel="noopener">🔗 Buka Gate.io Futures</a>
+  </div>
+  <div class="detailgrid">
+  ${a?`<div class="detailbox"><small>EMA 9 / 20 / 50 / 100 / 200 (4H)</small>${[a.ema.e9,a.ema.e20,a.ema.e50,a.ema.e100,a.ema.e200].map(v=>v.toPrecision(6)).join(' / ')}</div><div class="detailbox"><small>Ichimoku 4H</small>TK ${a.ichi.tk?'Bull':'Bear'} · Kumo ${a.ichi.bull?'Bull':'Bear'} · Harga ${a.ichi.priceAbove?'di atas':'di bawah'} Kumo</div><div class="detailbox"><small>SQZMOM_LB 4H</small>${a.sqz.sqzText} · ${a.sqz.label} (${a.sqz.val.toPrecision(4)})</div><div class="detailbox"><small>Volume 4H RVOL</small>${a.rvol.toFixed(2)}x · Turnover ${a.qRvol.toFixed(2)}x</div><div class="detailbox"><small>SMC</small>${['sweep','choch','bos','hhll','breakout','trendBreak','bearBreak'].filter(k=>a.smc[k]).join(', ')||'Belum ada konfirmasi'}</div><div class="detailbox"><small>Support / Resistance</small>${a.sr.support||'—'} / ${a.sr.resistance||'—'}</div>`:`<div class="detailbox">Data 4H tidak tersedia: ${x.tfErrors['4H']||'Tidak dianalisis'}</div>`}
+  <div class="detailbox"><small>OI change 4H</small>${x.oiChange===null?'Tidak tersedia':pct(x.oiChange)}</div><div class="detailbox"><small>Taker buy share</small>${x.takerBias===null?'Tidak tersedia':(x.takerBias*100).toFixed(1)+'%'}</div><div class="detailbox"><small>Funding (ticker)</small>${(x.funding*100).toFixed(4)}%</div>
+  </div>
+  <p><b>Alasan Skor 4H (${activeMode}):</b> ${(activeMode==='BEAR'?a?.bearReasons:a?.reasons)?.join(' · ')||'Belum ada konfirmasi kuat'}</p>
+  <p><b>Jumlah candle:</b> 4H ${a?.candleCount??0} · 1D ${d?.candleCount??0} · 1W ${w?.candleCount??0} · <b>Error TF:</b> ${Object.entries(x.tfErrors).map(([k,v])=>`${k}: ${v}`).join(' · ')||'Tidak ada'}</p>
+  </div></td></tr>`;
+ }).join(''):`<tr><td colspan="12" class="muted">Tidak ada hasil sesuai filter. Coba longgarkan filter skor atau matikan centang filter ketat.</td></tr>`;
+}
+
+function updateCounters(processed){
+ const success=rows.filter(x=>x.availableTF>0).length,full=rows.filter(x=>x.availableTF===3).length,partial=rows.filter(x=>x.availableTF>0&&x.availableTF<3).length,failed=Math.max(0,processed-success);
  $('kDone').textContent=success;$('kFull').textContent=full;$('kPartial').textContent=partial;$('kFailed').textContent=failed;
  $('kEarly').textContent=rows.filter(x=>['EARLY REVERSAL','ACCUMULATION'].includes(x.tf['4H']?.label)).length;
  $('kPump').textContent=rows.filter(x=>['PRE-PUMP','BREAKOUT','MOMENTUM'].includes(x.tf['4H']?.label)).length;
- $('kRisk').textContent=rows.filter(x=>(x.tf['4H']?.risk||0)>=25).length;
+ $('kRisk').textContent=rows.filter(x=>(x.tf['4H']?.bearScore||0)>=50).length;
 }
 function renderErrors(){
- $('errorSummary').textContent=`Total error timeframe: ${errors.length}. Kontrak gagal total (tidak ada TF berhasil): ${$('kFailed').textContent}.`;
+ $('errorSummary').textContent=`Total error timeframe: ${errors.length}. Kontrak gagal total: ${$('kFailed').textContent}.`;
  $('errorRows').innerHTML=errors.length?errors.slice(0,100).map(e=>`<tr><td>${e.contract}</td><td>${e.timeframe}</td><td class="error">${e.message.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}</td></tr>`).join(''):`<tr><td colspan="3" class="good">Tidak ada error timeframe.</td></tr>`;
 }
 function setProgress(done,total,msg){$('progressText').textContent=`${done} / ${total}`;$('progressBar').style.width=(total?done/total*100:0)+'%';$('status').textContent=msg}
+
+function saveState(total){
+ try{
+  const payload={ts:Date.now(),total,rows,errors};
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(payload));
+ }catch(e){}
+}
+function loadState(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(!raw)return;
+  const p=JSON.parse(raw);
+  if(Array.isArray(p.rows)&&p.rows.length){
+   rows=p.rows;errors=p.errors||[];
+   $('kAll').textContent=p.total||rows.length;
+   updateCounters(p.total||rows.length);
+   render();renderErrors();
+   const dt=new Date(p.ts).toLocaleString('id-ID');
+   setProgress(p.total||rows.length,p.total||rows.length,`Data scan terakhir dimuat otomatis (${dt}). Klik SCAN SEKARANG untuk data terbaru.`);
+  }
+ }catch(e){}
+}
+function clearSaved(){
+ localStorage.removeItem(STORAGE_KEY);
+ location.reload();
+}
 
 async function worker(queue,tickers,bars,progress){
  while(queue.length){
@@ -319,36 +421,45 @@ async function worker(queue,tickers,bars,progress){
    else addError(contract,'ALL','Tidak ada timeframe yang berhasil dianalisis');
   }catch(e){addError(contract,'ALL',e.message)}
   progress.done++;
-  updateCounters(progress.done,progress.total);
-  setProgress(progress.done,progress.total,`Memproses ${contract} · berhasil ${rows.length} · gagal total ${progress.done-rows.length}`);
+  updateCounters(progress.done);
+  setProgress(progress.done,progress.total,`Memproses ${contract} · berhasil ${rows.length} · gagal total ${Math.max(0,progress.done-rows.length)}`);
   if(progress.done%5===0){render();renderErrors()}
-  await sleep(120);
+  await sleep(100);
  }
 }
 
 async function startScan(){
  if(busy)return;
  busy=true;rows=[];errors=[];
- $('results').innerHTML='<tr><td colspan="11">Mengambil daftar kontrak Gate.io...</td></tr>';
+ $('results').innerHTML='<tr><td colspan="12">Mengambil daftar kontrak Gate.io...</td></tr>';
  $('errorRows').innerHTML='<tr><td colspan="3">Memulai pemindaian...</td></tr>';
  $('scanBtn').disabled=true;$('kAll').textContent='…';
  ['kDone','kFull','kPartial','kFailed','kEarly','kPump','kRisk'].forEach(id=>$(id).textContent='0');
  $('progressBar').style.width='0%';
  try{
+  const minVol=num($('minVol').value);
   const [contracts,tickers]=await Promise.all([get('/futures/usdt/contracts'),get('/futures/usdt/tickers')]);
   if(!Array.isArray(contracts)||!Array.isArray(tickers))throw Error('Format daftar kontrak/ticker tidak sesuai');
   const tickerMap=new Map(tickers.map(t=>[t.contract,t]));
-  allContracts=contracts.filter(c=>c.name&&c.name.endsWith('_USDT')&&!c.in_delisting&&(!c.status||c.status==='trading')).map(c=>c.name);
+  allContracts=contracts
+   .filter(c=>c.name&&c.name.endsWith('_USDT')&&!c.in_delisting&&(!c.status||c.status==='trading'))
+   .filter(c=>{
+    if(minVol<=0)return true;
+    const t=tickerMap.get(c.name);
+    const v=num(t?.volume_24h_quote||t?.volume_24h);
+    return v>=minVol;
+   })
+   .map(c=>c.name);
   $('kAll').textContent=allContracts.length;
   const bars=num($('bars').value),queue=[...allContracts],p={done:0,total:queue.length};
-  setProgress(0,p.total,'Daftar kontrak dimuat. Analisis tiap timeframe berjalan terpisah...');
+  setProgress(0,p.total,`Ditemukan ${p.total} kontrak (Volume min ${fmtVol(minVol)}). Memulai analisis...`);
   const workers=Array.from({length:3},()=>worker(queue,tickerMap,bars,p));
   await Promise.all(workers);
-  render();updateCounters(p.done,p.total);renderErrors();
-  setProgress(p.done,p.total,`Selesai. Berhasil ${rows.length} kontrak (minimal 1 TF); lengkap ${$('kFull').textContent}; parsial ${$('kPartial').textContent}; gagal total ${$('kFailed').textContent}.`);
-  if(!rows.length)throw Error('Tidak ada timeframe berhasil. Periksa koneksi, CORS, atau respons API Gate.io.');
+  render();updateCounters(p.done);renderErrors();saveState(p.total);
+  setProgress(p.done,p.total,`Selesai & tersimpan otomatis. Berhasil ${rows.length} kontrak; lengkap ${$('kFull').textContent}; parsial ${$('kPartial').textContent}; gagal total ${$('kFailed').textContent}.`);
+  if(!rows.length)throw Error('Tidak ada timeframe berhasil. Periksa koneksi, CORS, atau turunkan filter volume minimum.');
  }catch(e){
-  $('status').innerHTML='<span class="error">Gagal memulai scan: '+String(e.message).replaceAll('<','&lt;')+'. Pastikan koneksi internet aktif dan halaman dibuka melalui GitHub Pages.</span>';
+  $('status').innerHTML='<span class="error">Gagal memulai scan: '+String(e.message).replaceAll('<','&lt;')+'. Pastikan halaman dibuka melalui GitHub Pages.</span>';
  }finally{busy=false;$('scanBtn').disabled=false}
 }
 
@@ -357,15 +468,19 @@ function exportErrors(){
  const head=['contract','timeframe','error'],lines=[head.join(',')];
  errors.forEach(e=>lines.push([e.contract,e.timeframe,e.message].map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')));
  const blob=new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='gateio-scan-errors.csv';a.click();URL.revokeObjectURL(url);
+ a.href=url;a.download='gateio-scan-errors-v4.csv';a.click();URL.revokeObjectURL(url);
 }
-document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeFilter=b.dataset.filter;render()}));
-$('minscore').addEventListener('change',render);$('sort').addEventListener('change',render);
+document.querySelectorAll('#filterBar button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#filterBar button').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeFilter=b.dataset.filter;render()}));
+$('minscore').addEventListener('change',render);
+
 function exportCSV(){
  if(!rows.length){alert('Belum ada hasil scan');return}
- let head=['contract','price','change24h','score4h','signal4h','sqzmom4h','sqzState4h','score1d','signal1d','score1w','signal1w','risk','rvol4h','oiChange4h','takerBuyShare','funding','availableTF','tfErrors'];
+ let head=['contract','price','change24h','volume24h','score4h','bearScore4h','signal4h','bearSignal4h','sqzmom4h','sqzState4h','score1d','score1w','risk','rvol4h','oiChange4h','takerBuyShare','funding','availableTF'];
  let lines=[head.join(',')];
- for(const x of rows){let a=x.tf['4H'],d=x.tf['1D'],w=x.tf['1W'];lines.push([x.contract,x.last,x.change,a?.score??'',a?.label??'',a?.sqz?.label??'',a?.sqz?.sqzText??'',d?.score??'',d?.label??'',w?.score??'',w?.label??'',a?.riskLabel??'',a?.rvol??'',x.oiChange,x.takerBias,x.funding,x.availableTF,JSON.stringify(x.tfErrors)].map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(','))}
- let blob=new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='gateio-smart-money-scan-v3.csv';a.click();URL.revokeObjectURL(url)
+ for(const x of rows){let a=x.tf['4H'],d=x.tf['1D'],w=x.tf['1W'];lines.push([x.contract,x.last,x.change,x.volume,a?.score??'',a?.bearScore??'',a?.label??'',a?.bearLabel??'',a?.sqz?.label??'',a?.sqz?.sqzText??'',d?.score??'',w?.score??'',a?.riskLabel??'',a?.rvol??'',x.oiChange,x.takerBias,x.funding,x.availableTF].map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(','))}
+ let blob=new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='gateio-smart-money-scan-v4.csv';a.click();URL.revokeObjectURL(url)
 }
+
+// Auto-load last saved scan on startup
+loadState();
 </script></body></html>
